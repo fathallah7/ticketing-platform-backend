@@ -1,0 +1,11 @@
+@Ticketing.Api_HostAddress = http://localhost:5230
+
+GET {{Ticketing.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Ticketing.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
