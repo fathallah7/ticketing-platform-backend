@@ -28,92 +28,92 @@ erDiagram
 
 ### Event
 
-| Column | Type | Null | Notes |
-|---|---|---|---|
-| Id | uuid | No | Primary key |
-| OrganizerId | uuid | No | FK to User |
-| Title | varchar(200) | No | |
-| Description | text | No | |
-| VenueName | varchar(200) | No | |
-| Address | varchar(500) | No | |
-| StartsAt | timestamptz | No | |
-| EndsAt | timestamptz | No | Must be after StartsAt |
-| Status | varchar(20) | No | Draft, Published, Cancelled |
-| CreatedAt | timestamptz | No | |
+| Column      | Type         | Null | Notes                       |
+| ----------- | ------------ | ---- | --------------------------- |
+| Id          | uuid         | No   | Primary key                 |
+| OrganizerId | uuid         | No   | FK to User                  |
+| Title       | varchar(200) | No   |                             |
+| Description | text         | No   |                             |
+| VenueName   | varchar(200) | No   |                             |
+| Address     | varchar(500) | No   |                             |
+| StartsAt    | timestamptz  | No   |                             |
+| EndsAt      | timestamptz  | No   | Must be after StartsAt      |
+| Status      | varchar(20)  | No   | Draft, Published, Cancelled |
+| CreatedAt   | timestamptz  | No   |                             |
 
 ### TicketType
 
-| Column | Type | Null | Notes |
-|---|---|---|---|
-| Id | uuid | No | Primary key |
-| EventId | uuid | No | FK to Event |
-| Name | varchar(100) | No | Example: Regular, VIP |
-| Price | numeric(10,2) | No | Current price |
-| Capacity | integer | No | Total number of tickets |
-| Available | integer | No | Tickets not sold or reserved |
-| MaxPerOrder | integer | No | |
+| Column      | Type          | Null | Notes                        |
+| ----------- | ------------- | ---- | ---------------------------- |
+| Id          | uuid          | No   | Primary key                  |
+| EventId     | uuid          | No   | FK to Event                  |
+| Name        | varchar(100)  | No   | Example: Regular, VIP        |
+| Price       | numeric(10,2) | No   | Current price                |
+| Capacity    | integer       | No   | Total number of tickets      |
+| Available   | integer       | No   | Tickets not sold or reserved |
+| MaxPerOrder | integer       | No   |                              |
 
 ### Order
 
-| Column | Type | Null | Notes |
-|---|---|---|---|
-| Id | uuid | No | Primary key |
-| OrderNumber | varchar(30) | No | Unique, shown to the buyer |
-| EventId | uuid | No | FK to Event |
-| UserId | uuid | Yes | FK to User, null for guest checkout |
-| BuyerName | varchar(150) | No | |
-| BuyerEmail | varchar(256) | No | Tickets are sent here |
-| BuyerPhone | varchar(20) | No | |
-| TotalAmount | numeric(10,2) | No | |
-| Status | varchar(20) | No | Pending, Paid, Expired, Refunded |
-| ReservedUntil | timestamptz | No | End of the stock reservation |
-| CreatedAt | timestamptz | No | |
-| PaidAt | timestamptz | Yes | |
-| TicketsEmailedAt | timestamptz | Yes | Null means the email is not sent yet |
+| Column           | Type          | Null | Notes                                |
+| ---------------- | ------------- | ---- | ------------------------------------ |
+| Id               | uuid          | No   | Primary key                          |
+| OrderNumber      | varchar(30)   | No   | Unique, shown to the buyer           |
+| EventId          | uuid          | No   | FK to Event                          |
+| UserId           | uuid          | Yes  | FK to User, null for guest checkout  |
+| BuyerName        | varchar(150)  | No   |                                      |
+| BuyerEmail       | varchar(256)  | No   | Tickets are sent here                |
+| BuyerPhone       | varchar(20)   | No   |                                      |
+| TotalAmount      | numeric(10,2) | No   |                                      |
+| Status           | varchar(20)   | No   | Pending, Paid, Expired, Refunded     |
+| ReservedUntil    | timestamptz   | No   | End of the stock reservation         |
+| CreatedAt        | timestamptz   | No   |                                      |
+| PaidAt           | timestamptz   | Yes  |                                      |
+| TicketsEmailedAt | timestamptz   | Yes  | Null means the email is not sent yet |
 
 ### OrderItem
 
-| Column | Type | Null | Notes |
-|---|---|---|---|
-| Id | uuid | No | Primary key |
-| OrderId | uuid | No | FK to Order |
-| TicketTypeId | uuid | No | FK to TicketType |
-| Quantity | integer | No | |
-| UnitPrice | numeric(10,2) | No | Price at purchase time |
+| Column       | Type          | Null | Notes                  |
+| ------------ | ------------- | ---- | ---------------------- |
+| Id           | uuid          | No   | Primary key            |
+| OrderId      | uuid          | No   | FK to Order            |
+| TicketTypeId | uuid          | No   | FK to TicketType       |
+| Quantity     | integer       | No   |                        |
+| UnitPrice    | numeric(10,2) | No   | Price at purchase time |
 
 ### Payment
 
-| Column | Type | Null | Notes |
-|---|---|---|---|
-| Id | uuid | No | Primary key |
-| OrderId | uuid | No | FK to Order |
-| Amount | numeric(10,2) | No | |
-| Status | varchar(20) | No | Pending, Succeeded, Failed, Refunded |
-| ProviderTransactionId | varchar(100) | Yes | Paymob transaction ID, unique |
-| CreatedAt | timestamptz | No | |
+| Column                | Type          | Null | Notes                                |
+| --------------------- | ------------- | ---- | ------------------------------------ |
+| Id                    | uuid          | No   | Primary key                          |
+| OrderId               | uuid          | No   | FK to Order                          |
+| Amount                | numeric(10,2) | No   |                                      |
+| Status                | varchar(20)   | No   | Pending, Succeeded, Failed, Refunded |
+| ProviderTransactionId | varchar(100)  | Yes  | Paymob transaction ID, unique        |
+| CreatedAt             | timestamptz   | No   |                                      |
 
 ### Ticket
 
 One row is one person and one QR code.
 
-| Column | Type | Null | Notes |
-|---|---|---|---|
-| Id | uuid | No | Primary key |
-| OrderItemId | uuid | No | FK to OrderItem |
-| EventId | uuid | No | FK to Event, repeated for fast scanning |
-| Status | varchar(20) | No | Valid, Used, Cancelled |
-| UsedAt | timestamptz | Yes | |
-| ScannedByUserId | uuid | Yes | FK to User |
+| Column          | Type        | Null | Notes                                   |
+| --------------- | ----------- | ---- | --------------------------------------- |
+| Id              | uuid        | No   | Primary key                             |
+| OrderItemId     | uuid        | No   | FK to OrderItem                         |
+| EventId         | uuid        | No   | FK to Event, repeated for fast scanning |
+| Status          | varchar(20) | No   | Valid, Used, Cancelled                  |
+| UsedAt          | timestamptz | Yes  |                                         |
+| ScannedByUserId | uuid        | Yes  | FK to User                              |
 
 ### EventStaff
 
 Primary key: `(EventId, UserId)`
 
-| Column | Type | Null | Notes |
-|---|---|---|---|
-| EventId | uuid | No | FK to Event |
-| UserId | uuid | No | FK to User |
-| AssignedAt | timestamptz | No | |
+| Column     | Type        | Null | Notes       |
+| ---------- | ----------- | ---- | ----------- |
+| EventId    | uuid        | No   | FK to Event |
+| UserId     | uuid        | No   | FK to User  |
+| AssignedAt | timestamptz | No   |             |
 
 ## Statuses
 
@@ -136,22 +136,22 @@ If a late payment arrives and the stock is gone, the order stays `Expired` and t
 
 ## Constraints
 
-| Table | Rule | Purpose |
-|---|---|---|
-| Event | CHECK `EndsAt > StartsAt` | Valid dates |
-| TicketType | CHECK `Available >= 0 AND Available <= Capacity` | Final protection against overselling |
-| TicketType | CHECK `Price >= 0` | No negative prices |
-| TicketType | CHECK `MaxPerOrder > 0` | At least one ticket per order |
-| Order | UNIQUE `OrderNumber` | No duplicate order numbers |
-| OrderItem | CHECK `Quantity > 0` | No empty items |
-| OrderItem | UNIQUE `(OrderId, TicketTypeId)` | One row per ticket type in an order |
-| Payment | UNIQUE `ProviderTransactionId` | The same webhook cannot be recorded twice |
+| Table      | Rule                                             | Purpose                                   |
+| ---------- | ------------------------------------------------ | ----------------------------------------- |
+| Event      | CHECK `EndsAt > StartsAt`                        | Valid dates                               |
+| TicketType | CHECK `Available >= 0 AND Available <= Capacity` | Final protection against overselling      |
+| TicketType | CHECK `Price >= 0`                               | No negative prices                        |
+| TicketType | CHECK `MaxPerOrder > 0`                          | At least one ticket per order             |
+| Order      | UNIQUE `OrderNumber`                             | No duplicate order numbers                |
+| OrderItem  | CHECK `Quantity > 0`                             | No empty items                            |
+| OrderItem  | UNIQUE `(OrderId, TicketTypeId)`                 | One row per ticket type in an order       |
+| Payment    | UNIQUE `ProviderTransactionId`                   | The same webhook cannot be recorded twice |
 
 ## Indexes
 
-| Table | Columns | Used by |
-|---|---|---|
-| Event | `(Status, StartsAt)` | Browsing published events by date |
+| Table | Columns                   | Used by                           |
+| ----- | ------------------------- | --------------------------------- |
+| Event | `(Status, StartsAt)`      | Browsing published events by date |
 | Order | `(Status, ReservedUntil)` | The job that finds expired orders |
 
 Unique constraints create their own indexes. EF Core also adds indexes on foreign keys.
