@@ -16,4 +16,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
   public DbSet<Payment> Payments => Set<Payment>();
   public DbSet<Ticket> Tickets => Set<Ticket>();
   public DbSet<EventStaff> EventStaff => Set<EventStaff>();
+
+  protected override void OnModelCreating(ModelBuilder builder)
+  {
+    base.OnModelCreating(builder);
+    builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+  }
 }
