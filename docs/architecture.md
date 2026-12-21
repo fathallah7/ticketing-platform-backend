@@ -41,6 +41,7 @@ event-ticketing-platform/
     │   │   └── Migrations/
     │   └── DependencyInjection.cs
     └── Ticketing.Api/
+        ├── Common/
         ├── Controllers/
         └── Program.cs
 ```
