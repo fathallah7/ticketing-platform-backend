@@ -34,6 +34,8 @@ event-ticketing-platform/
     │   ├── Enums/
     │   └── Exceptions/
     ├── Ticketing.Application/
+    │   ├── Common/
+    │   │   └── Exceptions/
     ├── Ticketing.Infrastructure/
     │   ├── Identity/             user account
     │   ├── Persistence/          AppDbContext
