@@ -1,3 +1,4 @@
+using Scalar.AspNetCore;
 using Ticketing.Api.Common;
 using Ticketing.Infrastructure;
 
@@ -18,6 +19,7 @@ app.UseExceptionHandler(_ => { });
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
 app.UseHttpsRedirection();
