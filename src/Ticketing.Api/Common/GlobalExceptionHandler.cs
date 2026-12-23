@@ -9,6 +9,15 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
   public async ValueTask<bool> TryHandleAsync(
       HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
   {
+    if (exception is RequestValidationException validationException)
+    {
+      httpContext.Response.StatusCode = StatusCodes.Status400BadRequest;
+      await httpContext.Response.WriteAsJsonAsync(
+          ApiResponse<object>.Fail(validationException.Message, validationException.Errors),
+          cancellationToken);
+      return true;
+    }
+
     var (statusCode, message) = exception switch
     {
       DomainException => (StatusCodes.Status400BadRequest, exception.Message),
