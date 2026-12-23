@@ -34,6 +34,8 @@ event-ticketing-platform/
     │   ├── Enums/
     │   └── Exceptions/
     ├── Ticketing.Application/
+    │   ├── Common/
+    │   │   └── Exceptions/
     ├── Ticketing.Infrastructure/
     │   ├── Identity/             user account
     │   ├── Persistence/          AppDbContext
@@ -41,6 +43,7 @@ event-ticketing-platform/
     │   │   └── Migrations/
     │   └── DependencyInjection.cs
     └── Ticketing.Api/
+        ├── Common/
         ├── Controllers/
         └── Program.cs
 ```
