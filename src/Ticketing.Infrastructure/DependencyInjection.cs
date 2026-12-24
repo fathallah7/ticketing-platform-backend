@@ -2,6 +2,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Ticketing.Infrastructure.Persistence;
+using Ticketing.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
+
 
 namespace Ticketing.Infrastructure;
 
@@ -15,6 +18,14 @@ public static class DependencyInjection
 
     services.AddDbContext<AppDbContext>(options =>
         options.UseNpgsql(connectionString));
+
+    services.AddIdentityCore<ApplicationUser>(options =>
+        {
+          options.User.RequireUniqueEmail = true;
+          options.Password.RequiredLength = 8;
+        })
+        .AddRoles<IdentityRole<Guid>>()
+        .AddEntityFrameworkStores<AppDbContext>();
 
     return services;
   }
