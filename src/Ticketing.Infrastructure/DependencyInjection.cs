@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Ticketing.Infrastructure.Persistence;
 using Ticketing.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
+using Ticketing.Application.Auth;
 
 
 namespace Ticketing.Infrastructure;
@@ -26,6 +27,8 @@ public static class DependencyInjection
         })
         .AddRoles<IdentityRole<Guid>>()
         .AddEntityFrameworkStores<AppDbContext>();
+
+    services.AddScoped<IAuthService, AuthService>();
 
     return services;
   }
