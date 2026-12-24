@@ -21,6 +21,7 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
     var (statusCode, message) = exception switch
     {
       DomainException => (StatusCodes.Status400BadRequest, exception.Message),
+      UnauthorizedException => (StatusCodes.Status401Unauthorized, exception.Message),
       NotFoundException => (StatusCodes.Status404NotFound, exception.Message),
       ConflictException => (StatusCodes.Status409Conflict, exception.Message),
       _ => (StatusCodes.Status500InternalServerError, "An unexpected error occurred.")
