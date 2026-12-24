@@ -28,6 +28,9 @@ public static class DependencyInjection
         .AddRoles<IdentityRole<Guid>>()
         .AddEntityFrameworkStores<AppDbContext>();
 
+    services.Configure<JwtSettings>(configuration.GetSection("Jwt"));
+    services.AddScoped<JwtTokenService>();
+
     services.AddScoped<IAuthService, AuthService>();
 
     return services;
