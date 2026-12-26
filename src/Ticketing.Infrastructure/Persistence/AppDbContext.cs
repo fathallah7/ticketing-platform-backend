@@ -16,6 +16,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
   public DbSet<Payment> Payments => Set<Payment>();
   public DbSet<Ticket> Tickets => Set<Ticket>();
   public DbSet<EventStaff> EventStaff => Set<EventStaff>();
+  public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
   protected override void OnModelCreating(ModelBuilder builder)
   {

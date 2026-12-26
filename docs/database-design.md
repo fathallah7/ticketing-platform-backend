@@ -115,6 +115,17 @@ Primary key: `(EventId, UserId)`
 | UserId     | uuid        | No   | FK to User  |
 | AssignedAt | timestamptz | No   |             |
 
+### RefreshTokens
+
+| Column    | Type        | Null | Notes                          |
+| --------- | ----------- | ---- | ------------------------------ |
+| Id        | uuid        | No   | Primary key                    |
+| UserId    | uuid        | No   | FK to User, cascade delete     |
+| TokenHash | varchar(64) | No   | SHA-256 of the token, unique   |
+| ExpiresAt | timestamptz | No   |                                |
+| CreatedAt | timestamptz | No   |                                |
+| RevokedAt | timestamptz | Yes  | Null means the token is active |
+
 ## Statuses
 
 ```
