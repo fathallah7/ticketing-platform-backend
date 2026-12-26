@@ -39,4 +39,18 @@ public class AuthController(IAuthService authService) : ControllerBase
 
     return Ok(ApiResponse<object>.Ok(me));
   }
+
+  [HttpPost("refresh")]
+  public async Task<IActionResult> Refresh(RefreshRequest request)
+  {
+    var response = await authService.RefreshAsync(request);
+    return Ok(ApiResponse<AuthResponse>.Ok(response));
+  }
+
+  [HttpPost("logout")]
+  public async Task<IActionResult> Logout(RefreshRequest request)
+  {
+    await authService.LogoutAsync(request);
+    return NoContent();
+  }
 }

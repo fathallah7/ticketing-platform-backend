@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using System.Text;
+using System.Security.Cryptography;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
@@ -36,4 +37,14 @@ public class JwtTokenService(IOptions<JwtSettings> options)
     var token = new JsonWebTokenHandler().CreateToken(descriptor);
     return (token, expiresAt);
   }
+
+  public (string Token, string Hash, DateTime ExpiresAt) CreateRefreshToken()
+  {
+    var token = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
+    var expiresAt = DateTime.UtcNow.AddDays(_settings.RefreshTokenDays);
+    return (token, HashToken(token), expiresAt);
+  }
+
+  public static string HashToken(string token) =>
+      Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
 }
